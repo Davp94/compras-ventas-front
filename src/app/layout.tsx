@@ -1,7 +1,7 @@
 import "./globals.css";
 import "primereact/resources/themes/lara-light-cyan/theme.css";
 import 'primeicons/primeicons.css'
-import { PrimeReactProvider, PrimeReactContext } from 'primereact/api';
+import { PrimeReactProvider } from 'primereact/api';
 export default function RootLayout({
   children,
 }: Readonly<{

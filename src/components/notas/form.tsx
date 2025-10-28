@@ -92,6 +92,7 @@ export default function NotasForm() {
     console.log('PRODUCTO', producto);
     console.log('INDEX', index)
     setValue(`movimientos.${index}.productoId`, producto.id);
+    setValue(`movimientos.${index}.almacenId`, 1);
     setValue(`movimientos.${index}.precioUnitarioVenta`, producto.precioVentaActual);
     setValue(`movimientos.${index}.precioUnitarioCompra`, producto.precioVentaActual);
     calculateTotal(index);
@@ -137,7 +138,10 @@ export default function NotasForm() {
   const onSubmit = async () => {
     try {
       const requestData = getValues();
-      requestData.usuarioId = user!.id
+      //requestData.usuarioId = user!.id
+      requestData.usuarioId = 1
+      //requestData.movimientos.map(mov=> mov.almacenId=1);
+      console.log('requestData', requestData);
       await createNota(requestData);
       toast.current?.show({
         severity: "success",
@@ -146,6 +150,7 @@ export default function NotasForm() {
         life: 3000,
       });
     } catch (error) {
+      console.log('ERROR', error)
       toast.current?.show({
         severity: "error",
         summary: "Error",

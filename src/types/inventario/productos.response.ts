@@ -6,4 +6,5 @@ export interface ProductosResponse {
     marca: string;
     nombreCategoria: string;
     precioVentaActual: number;
+    almacenId: number;
 }
